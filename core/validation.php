@@ -91,8 +91,46 @@ function validate_login($email, $password, $conn)
                 return FALSE;
         }
     }
-return "Incorrect email or password.";
+return "Incorrect email or password.";}
+
+function validate_image($image)
+{
+    $allowed_extensions = ["jpg", "jpeg", "png", "gif"];
+
+    if ($image["error"] == UPLOAD_ERR_NO_FILE) {
+        return "blog image is required.";
     }
+
+    if ($image["error"] !== UPLOAD_ERR_OK) {
+        return "Invalid image.";
+    }
+
+
+    if ($image["size"] > 3 * 1024 * 1024) {
+        return "Image size is too large. Maximum allowed size is 3 MB.";
+    }
+
+    $ext = strtolower(pathinfo($image["name"], PATHINFO_EXTENSION));
+
+    if (!in_array($ext, $allowed_extensions)) {
+        return "Invalid image format. Only JPG, JPEG, PNG and GIF files are allowed.";
+    }
+
+    return false;
+}
+function validate_create_blog($title,$content){
+
+    if(empty($title)){
+        return "TITLE is required";
+    }
+    if(empty($content)){
+        return "CONTENT is required";
+    }
+    return false;
+}
+
+
+
 
 
 

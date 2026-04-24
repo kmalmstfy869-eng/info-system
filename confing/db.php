@@ -12,7 +12,7 @@ try {
         3,
         "confing/errors.log"
     );
-    header("location:views/personal_website/mentainance.php");
+    header("location:views/blog/mentainance.php");
     exit;
 }
 
